@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSD441 — Mobile Communication Systems Study Guide</title>
+  <meta name="description" content="Offline-first interactive study handbook, formula sheet, question bank, and timed mock exam simulator for CSD441 Mobile Communication Systems.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4ed8'/%3E%3Cpath d='M8 22a11 11 0 0 1 16 0M11.5 18.5a6.5 6.5 0 0 1 9 0M15 15a2 2 0 0 1 2 0' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='22' r='2' fill='%23ffffff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    (function () {
+      window.CSD441_DATA = { meta: null, modules: [], questions: [], glossary: null, formulas: [], finalFocus: null };
+      window.CSD441_DIAGRAMS = {};
+      try {
+        var raw = localStorage.getItem('csd441_state_v1');
+        var saved = raw ? JSON.parse(raw) : null;
+        var theme = (saved && saved.theme) || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme === 'dark' ? 'dark' : 'light');
+        if (saved && saved.sidebarCollapsed) {
+          document.documentElement.classList.add('sidebar-collapsed');
+        }
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="app-shell" id="app-shell">
+    <!-- Mobile Drawer Backdrop -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Sticky Left Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Course navigation">
+      <div class="sidebar-header">
+        <a href="#/" class="brand-link" id="brand-link">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M4.93 16.07a10 10 0 0 1 14.14 0"/>
+              <path d="M8.46 12.54a5 5 0 0 1 7.08 0"/>
+              <circle cx="12" cy="17" r="1.5" fill="currentColor" stroke="none"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-code">CSD441</span>
+            <span class="brand-sub">Mobile Communications</span>
+          </span>
+        </a>
+        <button type="button" class="icon-btn sidebar-close-btn" id="sidebar-close-btn" aria-label="Collapse sidebar" title="Collapse sidebar" aria-controls="sidebar" aria-expanded="true">
+          <svg class="icon-collapse" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="M15 9l-3 3 3 3"/></svg>
+          <svg class="icon-close-x" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="sidebar-progress" id="sidebar-progress" aria-live="polite">
+        <div class="progress-row">
+          <span class="progress-label">Module Mastery</span>
+          <span class="progress-value" id="sidebar-progress-text">0 / 8</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="sidebar-progress-bar-wrap">
+          <div class="progress-fill" id="sidebar-progress-fill" style="width: 0%;"></div>
+        </div>
+        <div class="progress-meta" id="sidebar-quiz-meta">Quiz: 0 answered</div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <div class="nav-group nav-group-priority">
+          <a href="#/final-focus" class="nav-link nav-link-priority" data-nav="final-focus">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg>
+            <span>Final Exam Focus</span>
+            <span class="nav-badge-top">50 PTS</span>
+          </a>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">Study Hub</div>
+          <a href="#/" class="nav-link" data-nav="dashboard">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+            <span>Overview</span>
+          </a>
+          <a href="#/exam-intel" class="nav-link" data-nav="exam-intel">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M7 16V9"/><path d="M12 16V5"/><path d="M17 16v-4"/></svg>
+            <span>Exam Intelligence</span>
+          </a>
+          <a href="#/questions" class="nav-link" data-nav="questions">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span>Question Bank</span>
+            <span class="nav-count" id="nav-q-count">0</span>
+          </a>
+          <a href="#/mock-exam" class="nav-link" data-nav="mock-exam">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg>
+            <span>Mock Final Exam</span>
+          </a>
+          <a href="#/formulas" class="nav-link" data-nav="formulas">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 4H6l6 8-6 8h12"/></svg>
+            <span>Formula Sheet</span>
+          </a>
+          <a href="#/glossary" class="nav-link" data-nav="glossary">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span>Glossary &amp; Tables</span>
+          </a>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">Modules (1–8)</div>
+          <div class="module-nav-list" id="sidebar-modules-list"></div>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" class="sidebar-footer-btn" id="print-page-btn" title="Print current view">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span>Print View</span>
+        </button>
+        <button type="button" class="sidebar-footer-btn" id="reset-all-btn" title="Reset saved progress">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          <span>Reset</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="app-main">
+      <!-- Sticky Top Bar -->
+      <header class="topbar" id="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn menu-toggle-btn" id="menu-toggle-btn" aria-label="Open sidebar" title="Open sidebar" aria-expanded="false" aria-controls="sidebar">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          </button>
+          <div class="topbar-breadcrumb" id="topbar-breadcrumb">
+            <span class="crumb-root">CSD441</span>
+            <span class="crumb-sep" aria-hidden="true">/</span>
+            <span class="crumb-current">Overview</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" class="search-trigger" id="search-trigger" aria-label="Search course content">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+            <span class="search-trigger-label">Search notes, formulas, questions...</span>
+            <kbd class="search-kbd">/</kbd>
+          </button>
+          <button type="button" class="icon-btn theme-toggle-btn" id="theme-toggle-btn" aria-label="Toggle dark mode" title="Toggle Light / Dark theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Active View Container -->
+      <main class="main-content" id="main-content" tabindex="-1">
+        <div class="loading-state">Loading CSD441 study handbook...</div>
+      </main>
+
+      <footer class="app-footer">
+        <div class="footer-inner">
+          <span>CSD441 Mobile Communication Systems — Offline Study Handbook</span>
+          <span class="footer-hints">Shortcuts: <kbd>/</kbd> or <kbd>Ctrl+K</kbd> Search · <kbd>Esc</kbd> Close modals</span>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Global Search Modal -->
+  <div class="modal-overlay" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" hidden>
+    <div class="modal-card search-modal-card">
+      <h2 id="search-modal-title" class="sr-only">Search study guide</h2>
+      <div class="search-input-row">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="text" id="search-input" class="search-input" placeholder="Search modules, sections, formulas, acronyms, questions..." autocomplete="off" spellcheck="false">
+        <button type="button" class="search-clear-btn" id="search-clear-btn" aria-label="Clear search" hidden>Clear</button>
+        <kbd class="search-esc-kbd">Esc</kbd>
+      </div>
+      <div class="search-filter-tabs" id="search-filter-tabs" role="tablist">
+        <button type="button" class="search-tab is-active" data-search-type="all" role="tab" aria-selected="true">All</button>
+        <button type="button" class="search-tab" data-search-type="section" role="tab" aria-selected="false">Sections</button>
+        <button type="button" class="search-tab" data-search-type="question" role="tab" aria-selected="false">Questions</button>
+        <button type="button" class="search-tab" data-search-type="formula" role="tab" aria-selected="false">Formulas</button>
+        <button type="button" class="search-tab" data-search-type="glossary" role="tab" aria-selected="false">Glossary</button>
+      </div>
+      <div class="search-results" id="search-results" role="listbox" aria-label="Search results"></div>
+      <div class="search-footer">
+        <span><kbd>↑</kbd> <kbd>↓</kbd> Navigate</span>
+        <span><kbd>Enter</kbd> Open</span>
+        <span id="search-count-label"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Diagram Zoom Lightbox Modal -->
+  <div class="modal-overlay" id="diagram-modal" role="dialog" aria-modal="true" aria-labelledby="diagram-modal-title" hidden>
+    <div class="modal-card diagram-modal-card">
+      <div class="diagram-modal-header">
+        <div class="diagram-modal-heading">
+          <h2 id="diagram-modal-title" class="diagram-modal-title">Diagram</h2>
+          <p id="diagram-modal-caption" class="diagram-modal-caption"></p>
+        </div>
+        <div class="diagram-modal-controls">
+          <button type="button" class="btn btn-sm btn-ghost" id="diagram-zoom-out" aria-label="Zoom out">−</button>
+          <span class="diagram-zoom-level" id="diagram-zoom-level">100%</span>
+          <button type="button" class="btn btn-sm btn-ghost" id="diagram-zoom-in" aria-label="Zoom in">+</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="diagram-zoom-reset">Reset</button>
+          <button type="button" class="icon-btn" id="diagram-modal-close" aria-label="Close diagram viewer">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="diagram-modal-stage" id="diagram-modal-stage">
+        <div class="diagram-modal-canvas" id="diagram-modal-canvas"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Modal (lightweight, avoids native confirm() issues on some viewers) -->
+  <div class="modal-overlay" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title" hidden>
+    <div class="modal-card confirm-modal-card">
+      <h2 id="confirm-modal-title" class="confirm-title">Confirm Action</h2>
+      <p id="confirm-modal-message" class="confirm-message"></p>
+      <div class="confirm-actions">
+        <button type="button" class="btn btn-ghost" id="confirm-cancel-btn">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirm-ok-btn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Offline KaTeX -->
+  <script src="vendor/katex/katex.min.js"></script>
+  <script src="vendor/katex/contrib/auto-render.min.js"></script>
+
+  <!-- Course Data (synchronous offline script loading — no fetch()) -->
+  <script src="data/meta.js"></script>
+  <script src="data/diagrams/diagrams-a.js"></script>
+  <script src="data/diagrams/diagrams-b.js"></script>
+  <script src="data/modules/mod-1.js"></script>
+  <script src="data/modules/mod-2.js"></script>
+  <script src="data/modules/mod-3.js"></script>
+  <script src="data/modules/mod-4.js"></script>
+  <script src="data/modules/mod-5.js"></script>
+  <script src="data/modules/mod-6.js"></script>
+  <script src="data/modules/mod-7.js"></script>
+  <script src="data/modules/mod-8.js"></script>
+  <script src="data/questions/q-mod-1-2.js"></script>
+  <script src="data/questions/q-mod-3-4.js"></script>
+  <script src="data/questions/q-mod-5-6.js"></script>
+  <script src="data/questions/q-mod-7-8.js"></script>
+  <script src="data/questions/q-new-testbank.js"></script>
+  <script src="data/glossary.js"></script>
+  <script src="data/final-focus.js"></script>
+
+  <!-- App Scripts -->
+  <script src="js/search.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/mock-exam.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
